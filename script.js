@@ -1,4 +1,4 @@
-const CONTACT_EMAIL = '';
+const CONTACT_EMAIL = 'im0meohood@gmail.com';
 const INSTAGRAM_URL = 'https://instagram.com/im_meohood';
 const SPOTIFY_URL = 'https://open.spotify.com/show/033D9mHa9Zhzw6hacmKgz0?si=eIx8DIzQSFmNM9t2KImbFQ';
 const icons = {

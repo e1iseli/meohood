@@ -4,7 +4,7 @@ const SPOTIFY_URL = 'https://open.spotify.com/show/033D9mHa9Zhzw6hacmKgz0?si=eIx
 const icons = {
   instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.7" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>',
   linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 3.2a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3.5 8.8h3.4v11.6H3.5V8.8Zm5.4 0h3.3v1.6c.6-1.1 1.8-1.9 3.6-1.9 3.1 0 4.7 1.9 4.7 5.4v6.5h-3.4v-5.8c0-1.8-.4-2.9-2.1-2.9-1.8 0-2.7 1.2-2.7 2.9v5.8H8.9V8.8Z"/></svg>',
-  spotify: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.58 14.5a.75.75 0 0 1-1.03.25c-2.82-1.73-6.35-2.12-10.5-1.17a.75.75 0 0 1-.33-1.46c4.54-1.04 8.45-.59 11.61 1.35.35.21.46.67.25 1.03Zm1.3-2.9a.94.94 0 0 1-1.29.31c-3.22-1.98-8.14-2.55-11.95-1.4a.94.94 0 0 1-.54-1.8c4.36-1.32 9.81-.68 13.47 1.57.45.27.59.87.31 1.32Zm.11-3.02c-3.86-2.3-10.22-2.51-13.91-1.39a1.12 1.12 0 0 1-.65-2.14c4.24-1.29 11.27-1.04 15.7 1.59a1.12 1.12 0 1 1-1.14 1.94Z"/></svg>',
+  spotify: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M6.5 9.2c3.8-1.1 7.8-.7 11.1 1.1M7.2 12.3c3.2-.9 6.6-.5 9.5 1M7.9 15.3c2.5-.7 5.2-.4 7.4.8"/></svg>',
   email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>',
   moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 15.6A8.7 8.7 0 0 1 8.4 3.5 8.7 8.7 0 1 0 20.5 15.6Z"/></svg>',
   sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>'
@@ -55,7 +55,7 @@ function applyLanguage() {
   if (button) { button.innerHTML = language === 'zh' ? '中文 <span>/</span> EN' : 'EN <span>/</span> 中文'; button.setAttribute('aria-label', language === 'zh' ? 'Switch to English' : '切换到中文'); }
   const rights = document.querySelector('.footer-rights');
   if (rights) rights.textContent = '© ' + new Date().getFullYear() + ' MEOHOOD. ' + (language === 'zh' ? '保留所有权利。' : 'All rights reserved.');
-  document.title = language === 'zh' ? originalTitle.replace('About us', '关于我们').replace('Contact us', '联系我们').replace('Good things happen together', '好事因相聚而发生') : originalTitle;
+  document.title = language === 'zh' ? originalTitle.replace('About', '关于我们').replace('Contact', '联系我们').replace('Where creativity meets connection', '创意相遇，连接发生') : originalTitle;
 }
 function applyTheme() {
   document.documentElement.dataset.theme = theme;
@@ -66,6 +66,34 @@ document.querySelector('.language-toggle')?.addEventListener('click', () => { la
 document.querySelector('.theme-toggle')?.addEventListener('click', () => { theme = theme === 'light' ? 'dark' : 'light'; savePreference('meohood-theme', theme); applyTheme(); });
 applyLanguage();
 applyTheme();
+
+const statNumbers = [...document.querySelectorAll('.stat strong')];
+if (statNumbers.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+  const counter = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      counter.unobserve(entry.target);
+      const number = entry.target.firstChild;
+      const finalText = entry.target.dataset.count;
+      const end = Number(finalText);
+      const start = performance.now();
+      const duration = 1350;
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        number.textContent = String(Math.round(end * eased)).padStart(finalText.length, '0');
+        if (progress < 1) requestAnimationFrame(tick);
+        else number.textContent = finalText;
+      }
+      requestAnimationFrame(tick);
+    });
+  }, { threshold: 0.5 });
+  statNumbers.forEach(number => {
+    number.dataset.count = number.firstChild.textContent.trim();
+    number.firstChild.textContent = '0'.repeat(number.dataset.count.length);
+    counter.observe(number);
+  });
+}
 
 const interestSelect = document.querySelector('#contact-interest');
 if (interestSelect) {

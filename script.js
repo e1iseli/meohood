@@ -6,7 +6,8 @@ const icons = {
   linkedin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.2 3.2a2 2 0 1 1 0 4 2 2 0 0 1 0-4ZM3.5 8.8h3.4v11.6H3.5V8.8Zm5.4 0h3.3v1.6c.6-1.1 1.8-1.9 3.6-1.9 3.1 0 4.7 1.9 4.7 5.4v6.5h-3.4v-5.8c0-1.8-.4-2.9-2.1-2.9-1.8 0-2.7 1.2-2.7 2.9v5.8H8.9V8.8Z"/></svg>',
   spotify: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M6.5 9.2c3.8-1.1 7.8-.7 11.1 1.1M7.2 12.3c3.2-.9 6.6-.5 9.5 1M7.9 15.3c2.5-.7 5.2-.4 7.4.8"/></svg>',
   email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>',
-  moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 15.6A8.7 8.7 0 0 1 8.4 3.5 8.7 8.7 0 1 0 20.5 15.6Z"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/></svg>',
+  moon: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2.6a1 1 0 0 1 .68 1.63A7 7 0 0 0 20 15.56a1 1 0 0 1 1.02 1.4A9.83 9.83 0 1 1 13 2.6Z"/></svg>',
   sun: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>'
 };
 
@@ -18,7 +19,7 @@ if (header && menu) {
   right.className = 'header-right';
   const utilities = document.createElement('div');
   utilities.className = 'header-utilities';
-  utilities.innerHTML = '<button class="language-toggle" type="button" aria-label="Switch to Chinese">EN <span>/</span> 中文</button><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"></button>';
+  utilities.innerHTML = '<button class="language-toggle" type="button" aria-label="Switch to Chinese">' + icons.globe + '</button><button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"></button>';
   header.insertBefore(right, menu);
   right.append(menu, utilities);
 }
@@ -52,7 +53,10 @@ function applyLanguage() {
   translations.forEach(([selector, chinese]) => document.querySelectorAll(selector).forEach(element => { element.innerHTML = language === 'zh' ? chinese : originals.get(element); }));
   placeholders.forEach(([selector, chinese]) => { const element = document.querySelector(selector); if (element) element.placeholder = language === 'zh' ? chinese : originalPlaceholders.get(selector); });
   const button = document.querySelector('.language-toggle');
-  if (button) { button.innerHTML = language === 'zh' ? '中文 <span>/</span> EN' : 'EN <span>/</span> 中文'; button.setAttribute('aria-label', language === 'zh' ? 'Switch to English' : '切换到中文'); }
+  if (button) {
+    button.title = language === 'zh' ? 'Switch to English' : '切换到中文';
+    button.setAttribute('aria-label', button.title);
+  }
   document.querySelectorAll('.event-row time').forEach(time => {
     time.textContent = new Date(time.dateTime).toLocaleDateString(language === 'zh' ? 'zh-CN' : 'en-GB', {
       year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="Explore upcoming and past MEOHOOD events and register on Luma." />
+    <link rel="icon" href="assets/logo-1.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Events — MEOHOOD</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner shell">
+        <a class="brand" href="index.html" aria-label="MEOHOOD home"><img src="assets/logo-2.svg" alt="MEOHOOD" /></a>
+        <button class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+        <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+          <a href="about.html">About</a>
+          <a class="is-active" aria-current="page" href="events.html">Events</a>
+          <a class="nav-contact" href="contact.html">Contact</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="events shell">
+      <div class="events-intro">
+        <h1>Events</h1>
+        <a class="button button-dark" href="https://luma.com/MEOHOOD/map" target="_blank" rel="noopener noreferrer">View Luma calendar</a>
+      </div>
+      <section aria-labelledby="upcoming">
+        <h2 id="upcoming">Upcoming events</h2>
+        <div id="next-list">
+          <a class="event-row" href="https://luma.com/fsfua9s9" data-end="2027-01-13T19:00:00Z">
+            <time datetime="2027-01-13T18:00:00+01:00">13 Jan 2027</time>
+            <div><h3>AI X Design Social Drink</h3><p>Amsterdam · 18:00–20:00 CET</p></div>
+            <span>View on Luma</span>
+          </a>
+        </div>
+        <p class="empty-events" hidden>New dates will be announced on Luma.</p>
+      </section>
+      <section aria-labelledby="past">
+        <h2 id="past">Past events</h2>
+        <div id="past-list">
+          <a class="event-row" href="https://luma.com/0kzh7eyu" data-end="2026-05-17T13:00:00Z">
+            <time datetime="2026-05-17">17 May 2026</time>
+            <div><h3>Movie Sharing Club</h3><p>MEOHOOD Vol. 2</p></div>
+            <span>View on Luma</span>
+          </a>
+          <a class="event-row" href="https://luma.com/n6d1jgzx" data-end="2026-04-19T13:00:00Z">
+            <time datetime="2026-04-19">19 Apr 2026</time>
+            <div><h3>Side Project Tea Party</h3><p>MEOHOOD Vol. 1 · Online</p></div>
+            <span>View on Luma</span>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><div class="shell footer-inner"><a href="index.html" class="footer-brand"><img src="assets/logo-2.svg" alt="MEOHOOD" /></a><p>Good things happen together.</p><nav aria-label="Footer navigation"><a href="about.html">About</a><a href="events.html">Events</a><a href="contact.html">Contact</a></nav><small>© <span data-year>2026</span> MEOHOOD</small></div></footer>
+    <script src="translations.js" defer></script>
+    <script src="script.js" defer></script>
+  </body>
+</html>

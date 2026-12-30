@@ -27,7 +27,7 @@ const footer = document.querySelector('.footer-inner');
 if (footer) {
   const social = (href, name, icon) => '<a class="social-icon" href="' + href + '" target="_blank" rel="noopener noreferrer" aria-label="' + name + '" title="' + name + '">' + icon + '</a>';
   const pending = (name, icon) => '<span class="social-icon is-pending" role="img" aria-label="' + name + ' link coming soon" title="' + name + ' coming soon">' + icon + '</span>';
-  footer.innerHTML = '<small class="footer-rights">© <span data-year></span> MEOHOOD. All rights reserved.</small><div class="social-links" aria-label="Social links">' + pending('LinkedIn', icons.linkedin) + social(INSTAGRAM_URL, 'Instagram', icons.instagram) + social(SPOTIFY_URL, 'Spotify', icons.spotify) + (CONTACT_EMAIL ? '<a class="social-icon" href="mailto:' + CONTACT_EMAIL + '" aria-label="Email MEOHOOD" title="Email">' + icons.email + '</a>' : pending('Email', icons.email)) + '</div><a class="footer-home" href="index.html" aria-label="MEOHOOD home"><img src="assets/logo-2.svg" alt="MEOHOOD" /></a>';
+  footer.innerHTML = '<small class="footer-rights">© <span data-year></span> MEOHOOD. All rights reserved.</small><div class="social-links" aria-label="Social links">' + social('https://www.linkedin.com/company/meohood/posts/?viewAsMember=true', 'LinkedIn', icons.linkedin) + social(INSTAGRAM_URL, 'Instagram', icons.instagram) + social(SPOTIFY_URL, 'Spotify', icons.spotify) + (CONTACT_EMAIL ? '<a class="social-icon" href="mailto:' + CONTACT_EMAIL + '" aria-label="Email MEOHOOD" title="Email">' + icons.email + '</a>' : pending('Email', icons.email)) + '</div><a class="footer-home" href="index.html" aria-label="MEOHOOD home"><img src="assets/logo-2.svg" alt="MEOHOOD" /></a>';
 }
 
 menuButton?.addEventListener('click', () => {
@@ -53,9 +53,14 @@ function applyLanguage() {
   placeholders.forEach(([selector, chinese]) => { const element = document.querySelector(selector); if (element) element.placeholder = language === 'zh' ? chinese : originalPlaceholders.get(selector); });
   const button = document.querySelector('.language-toggle');
   if (button) { button.innerHTML = language === 'zh' ? '中文 <span>/</span> EN' : 'EN <span>/</span> 中文'; button.setAttribute('aria-label', language === 'zh' ? 'Switch to English' : '切换到中文'); }
+  document.querySelectorAll('.event-row time').forEach(time => {
+    time.textContent = new Date(time.dateTime).toLocaleDateString(language === 'zh' ? 'zh-CN' : 'en-GB', {
+      year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC'
+    });
+  });
   const rights = document.querySelector('.footer-rights');
   if (rights) rights.textContent = '© ' + new Date().getFullYear() + ' MEOHOOD. ' + (language === 'zh' ? '保留所有权利。' : 'All rights reserved.');
-  document.title = language === 'zh' ? originalTitle.replace('About', '关于我们').replace('Contact', '联系我们').replace('Where creativity meets connection', '创意相遇，连接发生') : originalTitle;
+  document.title = language === 'zh' ? originalTitle.replace('Events', '活动').replace('About', '关于我们').replace('Contact', '联系我们').replace('Where creativity meets connection', '创意相遇，连接发生') : originalTitle;
 }
 function applyTheme() {
   document.documentElement.dataset.theme = theme;
@@ -112,3 +117,27 @@ form?.addEventListener('submit', event => {
   window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   document.querySelector('#form-note').textContent = CONTACT_EMAIL ? (language === 'zh' ? '邮件应用已打开，请检查内容后发送。' : 'Your email app should open. Review your message, then send it.') : (language === 'zh' ? '邮件应用已打开，请填写 MEOHOOD 收件邮箱后发送。' : 'Your email app should open. Add the MEOHOOD contact address, then send your message.');
 });
+
+const upcoming = document.querySelector('#next-list');
+if (upcoming) {
+  const past = document.querySelector('#past-list');
+  const rows = [...document.querySelectorAll('.event-row')];
+  const now = Date.now();
+  rows.sort((a, b) => Date.parse(a.dataset.end) - Date.parse(b.dataset.end));
+  for (const row of rows) {
+    if (Date.parse(row.dataset.end) <= now) past.prepend(row);
+    else upcoming.append(row);
+  }
+  document.querySelector('.empty-events').hidden = upcoming.childElementCount > 0;
+}
+
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const appear = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add('arrive');
+      appear.unobserve(target);
+    }
+  });
+  document.querySelectorAll('.section-heading, .serve-card, .role-card, .event-row, .value-grid article, .closing-inner').forEach(item => appear.observe(item));
+}

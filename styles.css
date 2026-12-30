@@ -190,17 +190,9 @@ html[data-theme=dark] .reach-mark img {filter:invert(1)}
   :is(.button,.card-link,.text-link,.nav-contact,.social-icon,.role-card a):active {scale:.94}
 }
 
-.partner-list article {
-  display:flex; align-items:center; justify-content:space-between; gap:24px;
-  padding:34px 0; border-top:1px solid var(--line);
-}
-.partner-list h3 {margin:0 0 12px}
-.partner-list p {max-width:620px;line-height:1.65;color:var(--muted);margin:0}
-.partner-list a {flex:none}
 .contact-hero .button {position:relative;z-index:1}
 .contact-hero .text-link {margin-inline-start:8px}
 @media(max-width:760px){
-  .partner-list article {flex-direction:column;align-items:flex-start}
   .contact-hero .text-link {margin-inline-start:0}
   .page-hero h1:lang(zh) {font-size:11vw}
 }
@@ -221,15 +213,21 @@ html[data-theme=dark] .header-utilities button {background:#303538}
   .main-nav {max-height:calc(100dvh - 72px);overflow:auto}
 }
 
-.sponsorship {
-  background:#fff1ce;color:#202021;border-radius:30px;
-  padding:clamp(26px,5vw,80px);margin-bottom:clamp(72px,8vw,120px);
+.partners .role-card {background:#e6f4ff}
+.sponsorship {background:#fff6dd}
+html[data-theme=dark] .partners .role-card {background:#223441}
+html[data-theme=dark] .sponsorship {background:#322c22}
+.role-actions {display:flex;gap:8px;margin-top:auto}
+.role-actions a {flex:1;align-items:center;padding:14px 8px;min-height:50px}
+.role-actions a:is(:hover,:focus-visible) {background:#202021;color:white}
+.role-grid .role-card h3 {margin-top:76px}
+.role-card p {color:var(--muted)}
+@media(min-width:761px){
+  .role-grid .role-card h3 {min-height:2.16em;font-size:clamp(1.35rem,2.65vw,2.3rem)}
 }
-.sponsorship h2 {margin:18px 0 24px}
-.sponsor-intro {max-width:680px;line-height:1.7;font-size:1.08rem}
-.sponsor-actions {display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
-html[data-theme=dark] .sponsorship {background:#393125;color:var(--ink)}
-@media(max-width:540px){
-  .sponsor-actions a {width:100%}
-  .sponsorship h2 {font-size:9vw}
+@media(max-width:960px){
+  .role-actions a {font-size:.86rem}
+}
+@media(max-width:420px){
+  .sponsorship h2,.volunteer h2 {font-size:10vw}
 }
